@@ -19,12 +19,12 @@ class_names = [
 
 def main():
     # 1. Load the YOLO model
-    print(f"🔄 Loading model from {MODEL_PATH}...")
+    print(f"Loading model from {MODEL_PATH}...")
     try:
         model = YOLO(MODEL_PATH)
-        print("✅ Model loaded successfully.")
+        print("Model loaded successfully.")
     except Exception as e:
-        print(f"❌ Error loading model: {e}")
+        print(f"Error loading model: {e}")
         return
 
     # 2. Initialize the webcam
@@ -34,10 +34,10 @@ def main():
     cap.set(cv2.CAP_PROP_FRAME_HEIGHT, CAM_HEIGHT)
 
     if not cap.isOpened():
-        print("❌ Error: Could not open webcam.")
+        print("Error: Could not open webcam.")
         return
 
-    print("🚀 YOLO Realtime Test Started. Press 'q' to quit.")
+    print("YOLO Realtime Test Started. Press 'q' to quit.")
 
     # Variables for FPS calculation
     prev_time = 0
@@ -108,7 +108,7 @@ def main():
         # Cleanup
         cap.release()
         cv2.destroyAllWindows()
-        print("👋 Program closed.")
+        print("Program closed.")
 
 if __name__ == "__main__":
     main()

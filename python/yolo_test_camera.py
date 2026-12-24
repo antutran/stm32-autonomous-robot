@@ -14,16 +14,16 @@ CAM_HEIGHT = 480
 
 def main():
     # 1. Load model YOLO
-    print(f"🔄 Đang tải model từ: {MODEL_PATH}...")
+    print(f"Đang tải model từ: {MODEL_PATH}...")
     if not os.path.exists(MODEL_PATH):
-        print(f"❌ Lỗi: Không tìm thấy file {MODEL_PATH}")
+        print(f"Lỗi: Không tìm thấy file {MODEL_PATH}")
         return
 
     try:
         model = YOLO(MODEL_PATH)
-        print("✅ Model đã sẵn sàng.")
+        print("Model đã sẵn sàng.")
     except Exception as e:
-        print(f"❌ Lỗi khi tải model: {e}")
+        print(f"Lỗi khi tải model: {e}")
         return
 
     # 2. Khởi tạo Camera
@@ -33,10 +33,10 @@ def main():
     cap.set(cv2.CAP_PROP_FRAME_HEIGHT, CAM_HEIGHT)
 
     if not cap.isOpened():
-        print("❌ Lỗi: Không thể mở camera. Hãy kiểm tra quyền truy cập camera trong System Settings.")
+        print("Lỗi: Không thể mở camera. Hãy kiểm tra quyền truy cập camera trong System Settings.")
         return
 
-    print("🚀 Đang mở luồng camera. Nhấn 'q' để thoát.")
+    print("Đang mở luồng camera. Nhấn 'q' để thoát.")
 
     prev_time = 0
 
@@ -44,7 +44,7 @@ def main():
         while True:
             ret, frame = cap.read()
             if not ret:
-                print("⚠️ Không nhận được dữ liệu từ camera.")
+                print("Không nhận được dữ liệu từ camera.")
                 break
 
             # 3. Chạy Inference (Dự đoán)
@@ -100,12 +100,12 @@ def main():
                 break
 
     except KeyboardInterrupt:
-        print("\n🛑 Đã dừng theo yêu cầu người dùng.")
+        print("\nĐã dừng theo yêu cầu người dùng.")
     finally:
         # Giải phóng tài nguyên
         cap.release()
         cv2.destroyAllWindows()
-        print("👋 Cảm ơn bạn đã sử dụng!")
+        print("Cảm ơn bạn đã sử dụng!")
 
 if __name__ == "__main__":
     main()

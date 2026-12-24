@@ -28,7 +28,7 @@ if not cap.isOpened():
     cap = cv2.VideoCapture(VIDEO_PATH)
 
 if not cap.isOpened():
-    print(f"❌ Error: Could not open camera {VIDEO_PATH}")
+    print(f"Error: Could not open camera {VIDEO_PATH}")
     exit()
 
 # Get properties
@@ -39,15 +39,15 @@ fps_val = int(cap.get(cv2.CAP_PROP_FPS)) or 30
 # Initialize Serial Port
 try:
     ser = serial.Serial(SERIAL_PORT, BAUD_RATE, timeout=0.1)
-    print(f"✅ Serial connected to {SERIAL_PORT}")
+    print(f"Serial connected to {SERIAL_PORT}")
 except Exception as e:
-    print(f"⚠️ Warning: Could not open serial port {SERIAL_PORT}: {e}")
+    print(f"Warning: Could not open serial port {SERIAL_PORT}: {e}")
     ser = None
 
 # Initialize Lane Processor
 lane_proc = LaneProcessor(width, height, roi_factor=ROI_FACTOR)
 
-print(f"🚀 Lane Centering Started: {width}x{height} @ {fps_val} FPS")
+print(f"Lane Centering Started: {width}x{height} @ {fps_val} FPS")
 
 while True:
     start_time = time.time()
@@ -117,4 +117,4 @@ while True:
 
 cap.release()
 cv2.destroyAllWindows()
-print("👋 Program Closed.")
+print("Program Closed.")

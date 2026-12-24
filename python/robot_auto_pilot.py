@@ -22,7 +22,7 @@ UPPER_YELLOW = np.array([40, 255, 255])
 
 def main():
     # 1. Initialize YOLO
-    print(f"🔄 Loading YOLO Model: {MODEL_PATH}")
+    print(f"Loading YOLO Model: {MODEL_PATH}")
     model = YOLO(MODEL_PATH)
     
     # 2. Initialize Camera
@@ -36,12 +36,12 @@ def main():
     # 4. Initialize Serial
     try:
         ser = serial.Serial(SERIAL_PORT, BAUD_RATE, timeout=0.01)
-        print(f"✅ Serial connected to {SERIAL_PORT}")
+        print(f"Serial connected to {SERIAL_PORT}")
     except Exception as e:
-        print(f"❌ Serial Error: {e}")
+        print(f"Serial Error: {e}")
         ser = None
 
-    print("\n🚀 Pilot System Ready. Waiting for STM32 Auto Mode...")
+    print("\nPilot System Ready. Waiting for STM32 Auto Mode...")
 
     prev_time = 0
     auto_mode = False
@@ -60,7 +60,7 @@ def main():
         else:
             try:
                 ser = serial.Serial(SERIAL_PORT, BAUD_RATE, timeout=0) # Non-blocking
-                print(f"✅ Serial reconnected.")
+                print(f"Serial reconnected.")
             except:
                 pass
 
